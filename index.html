@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reproducible Bio · Practical bioinformatics</title>
+  <meta name="description" content="Practical bioinformatics through infographics, courses and consultancy. Genomics, RNA-seq, quantitative genetics, Bash, Python, statistics and reproducible pipelines.">
+  <meta name="author" content="Alejandra Rougon">
+  <meta property="og:title" content="Reproducible Bio">
+  <meta property="og:description" content="Bioinformatics, one clear picture at a time.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://reproduciblebio.com/">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================ TOP BAR ============================ -->
+<header class="topbar">
+  <a class="wordmark" href="#top">Reproducible Bio</a>
+  <nav>
+    <a href="#series">Infographics</a>
+    <a href="#courses">Courses</a>
+    <a href="#consultancy">Consultancy</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ============================== HERO ============================== -->
+<section class="hero">
+  <p class="eyebrow">From pipette to pipeline</p>
+  <p class="brand">Reproducible Bio</p>
+  <h1>Bioinformatics, one clear picture at a time.</h1>
+  <p class="lead">Practical bioinformatics through <strong>infographics</strong>, <strong>courses</strong> and <strong>consultancy</strong>.</p>
+  <div class="hero-actions">
+    <a class="button" href="#courses">Upcoming courses</a>
+    <a class="button ghost" href="https://www.instagram.com/reproduciblebio/">Follow @reproduciblebio</a>
+  </div>
+</section>
+
+<!-- ========================= THREE OFFERINGS ========================= -->
+<section class="offer">
+  <article>
+    <h3>Infographics</h3>
+    <p>One topic per post, explained with diagrams: what it is, how it works and when to use it.</p>
+  </article>
+  <article>
+    <h3>Courses</h3>
+    <p>Step-by-step courses with real data, from the first command to a complete analysis.</p>
+  </article>
+  <article>
+    <h3>Consultancy</h3>
+    <p>Analysis of breeding field trials, genotype by environment and genomic data for seed companies and research groups.</p>
+  </article>
+</section>
+
+<!-- ============================= SERIES ============================= -->
+<section class="series" id="series">
+  <h2>The series</h2>
+  <p class="section-lead">Each colour is a topic. New infographics are published on Instagram, Facebook and LinkedIn.</p>
+  <div class="fan">
+    <div class="card" style="--i:-4; --c:#1F7A72">Genomics and metagenomics</div>
+    <div class="card" style="--i:-3; --c:#6A4FB0">RNA-seq</div>
+    <div class="card" style="--i:-2; --c:#3E7A33">Generative AI tools</div>
+    <div class="card" style="--i:-1; --c:#9A5B12">Quantitative genetics</div>
+    <div class="card" style="--i:0;  --c:#B8432F">Bash</div>
+    <div class="card" style="--i:1;  --c:#A23A6E">Python</div>
+    <div class="card" style="--i:2;  --c:#1C6E9E">Statistics</div>
+    <div class="card" style="--i:3;  --c:#6B6A1F">Machine learning</div>
+    <div class="card" style="--i:4;  --c:#555F6E">Git and reproducibility</div>
+  </div>
+</section>
+
+<!-- ========================= UPCOMING COURSES ========================= -->
+<section class="courses" id="courses">
+  <h2>Upcoming courses</h2>
+  <p class="section-lead">Three courses are in preparation. Leave an email address to be notified when enrolment opens.</p>
+
+  <div class="course-grid">
+    <article style="--c:#B8432F">
+      <span class="tag">Beginner</span>
+      <h3>Command line (Bash) for life sciences</h3>
+      <p>Work with biological data by typing commands instead of clicking: files, text processing, scripts and a first analysis from the terminal.</p>
+    </article>
+    <article style="--c:#1F7A72">
+      <span class="tag">Intermediate</span>
+      <h3>Genomics: from reads to an annotated genome</h3>
+      <p>Quality control, assembly and annotation with short and long reads (Illumina, Oxford Nanopore and PacBio HiFi).</p>
+    </article>
+    <article style="--c:#555F6E">
+      <span class="tag">Advanced</span>
+      <h3>Reproducible pipelines</h3>
+      <p>Turn an analysis into a workflow that runs the same way on a laptop, a cluster or the cloud, with Nextflow and Snakemake.</p>
+    </article>
+  </div>
+
+  <!-- Until a mailing-list service is connected, this form opens an email
+       addressed to info@reproduciblebio.com with the selected courses. -->
+  <form class="notify" id="notify-form" action="" method="post">
+    <h3>Notify me when they open</h3>
+    <div class="checks">
+      <label><input type="checkbox" name="course" value="Command line (Bash)" checked> Command line (Bash)</label>
+      <label><input type="checkbox" name="course" value="Genomics"> Genomics</label>
+      <label><input type="checkbox" name="course" value="Reproducible pipelines"> Reproducible pipelines</label>
+    </div>
+    <div class="row">
+      <input type="email" name="email" placeholder="Email address" required aria-label="Email address">
+      <button class="button" type="submit">Notify me</button>
+    </div>
+    <p class="small">Only used to announce the courses. No spam.</p>
+  </form>
+</section>
+
+<!-- =========================== CONSULTANCY =========================== -->
+<section class="consultancy" id="consultancy">
+  <h2>Consultancy</h2>
+  <p class="section-lead">Data analysis for plant breeding programmes, seed companies and research groups: results that can be explained, defended and rerun.</p>
+
+  <div class="service-grid">
+    <article>
+      <h3>Quantitative genetics and field trial data analysis</h3>
+      <p>Statistical analysis of breeding and phenotyping experiments: multi-environment trials with mixed models, adjusted means (BLUEs and BLUPs), variance components and heritability.</p>
+    </article>
+    <article>
+      <h3>Genotype by environment and QTL analysis</h3>
+      <p>Stability and adaptation of lines and hybrids across locations and years, QTL mapping and GWAS, and QTL by environment effects to support selection decisions.</p>
+    </article>
+    <article>
+      <h3>Genomics, transcriptomics and metagenomics</h3>
+      <p>Analysis of sequencing data with short and long reads: genome assembly and annotation, variant calling, genotyping data, RNA-seq, and microbial community profiling of soil and root samples (16S and shotgun).</p>
+    </article>
+    <article>
+      <h3>Reproducible pipelines</h3>
+      <p>Each analysis is delivered as a documented workflow, so that the team can run it again with the data of the next season.</p>
+    </article>
+  </div>
+
+  <p class="deliver">Every project ends with a written report, the figures and the code.</p>
+  <a class="button" href="mailto:info@reproduciblebio.com?subject=Consultancy%20enquiry">info@reproduciblebio.com</a>
+</section>
+
+<!-- ============================== ABOUT ============================== -->
+<section class="about" id="about">
+  <img src="images/alejandra_rougon.jpg" alt="Alejandra Rougon" width="320" height="384">
+  <div>
+    <h2>Alejandra Rougon</h2>
+    <p class="role">Professor at the National Autonomous University of Mexico (UNAM)<br>PhD, The Sainsbury Laboratory, UK</p>
+    <p class="metric"><strong>2,200+</strong> research citations</p>
+    <p>I teach bioinformatics and lead a research group in agricultural genomics. Reproducible Bio brings together what I would have liked to find when I started: clear explanations, real data and analyses that can be repeated.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================== FOOTER ============================== -->
+<footer>
+  <span class="wordmark">Reproducible Bio</span>
+  <nav>
+    <a href="https://www.instagram.com/reproduciblebio/">Instagram</a>
+    <a href="https://www.facebook.com/profile.php?id=61596608798245">Facebook</a>
+    <a href="https://www.linkedin.com/company/reproduciblebio/">LinkedIn</a>
+    <a href="mailto:info@reproduciblebio.com">info@reproduciblebio.com</a>
+  </nav>
+  <span class="copy">© 2026 Alejandra Rougon</span>
+</footer>
+
+<script>
+// Course notification form. With no mailing-list address in the form's
+// "action", the selected courses are sent by email instead.
+document.getElementById("notify-form").addEventListener("submit", function (event) {
+  if (this.getAttribute("action")) { return; }
+  event.preventDefault();
+  var courses = Array.prototype.map.call(
+    this.querySelectorAll("input[name=course]:checked"),
+    function (box) { return box.value; });
+  var body = "Please notify me when these courses open: " + courses.join(", ") +
+             "\n\nEmail: " + this.email.value;
+  window.location.href = "mailto:info@reproduciblebio.com?subject=" +
+    encodeURIComponent("Course notification") + "&body=" + encodeURIComponent(body);
+});
+</script>
+
+</body>
+</html>
