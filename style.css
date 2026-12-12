@@ -61,18 +61,20 @@ section > * { max-width: var(--page); margin-left: auto; margin-right: auto; }
 /* -------------------------- Three offerings -------------------------- */
 .offer { background: var(--light); padding-top: 0; padding-bottom: 72px; }
 .offer { display: grid; grid-template-columns: repeat(3, minmax(0, 340px)); justify-content: center; gap: 20px; }
-.offer article { margin: -44px 0 0; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 26px 26px 28px; box-shadow: 0 10px 30px rgba(27, 42, 71, 0.08); }
+.offer a { display: flex; flex-direction: column; margin: -44px 0 0; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 26px 26px 24px; box-shadow: 0 10px 30px rgba(27, 42, 71, 0.08); text-decoration: none; transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
+.offer a:hover { transform: translateY(-4px); border-color: var(--steel); box-shadow: 0 16px 36px rgba(27, 42, 71, 0.16); }
+.offer .more { margin-top: auto; padding-top: 16px; color: var(--navy); font-weight: 600; font-size: 15px; }
 .offer h3 { color: var(--navy); }
 .offer p { margin-top: 10px; color: var(--muted); font-size: 16px; }
 
 /* ------------------------------ Series ------------------------------ */
 .series { overflow: hidden; padding-bottom: 40px; }
-.fan { position: relative; height: 450px; margin-top: 36px; }
-.fan .card { position: absolute; left: 50%; bottom: 196px; width: 150px; height: 214px; margin-left: -75px; padding: 16px 14px; border-radius: 14px; background: var(--c); color: #fff; font: 600 15px/1.2 "Space Grotesk", sans-serif; text-align: left; box-shadow: -6px 6px 18px rgba(27, 42, 71, 0.22); transform-origin: 50% 420%; transform: rotate(calc(var(--i) * 8deg)); transition: transform 0.2s; }
+.fan { --u: min(1px, calc(100vw / 1180)); position: relative; height: calc(450 * var(--u)); margin-top: 36px; }
+.fan .card { position: absolute; left: 50%; bottom: calc(196 * var(--u)); width: calc(150 * var(--u)); height: calc(214 * var(--u)); margin-left: calc(-75 * var(--u)); padding: calc(16 * var(--u)) calc(14 * var(--u)); border-radius: calc(14 * var(--u)); background: var(--c); color: #fff; font: 600 max(11px, calc(15 * var(--u)))/1.2 "Space Grotesk", sans-serif; text-align: left; box-shadow: -6px 6px 18px rgba(27, 42, 71, 0.22); transform-origin: 50% 420%; transform: rotate(calc(var(--i) * 8deg)); transition: transform 0.2s; }
 .fan .card:hover { transform: rotate(calc(var(--i) * 8deg)) translateY(-22px); }
-@media (max-width: 1180px) {
+@media (max-width: 860px) {
   .fan { height: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 560px; }
-  .fan .card, .fan .card:hover { position: static; width: auto; height: 96px; margin: 0; padding: 12px; font-size: 14.5px; transform: none; box-shadow: none; }
+  .fan .card, .fan .card:hover { position: static; width: auto; height: 96px; margin: 0; padding: 12px; border-radius: 14px; font-size: 14.5px; transform: none; box-shadow: none; }
   .series { padding-bottom: 60px; }
 }
 
@@ -139,7 +141,7 @@ footer a:hover { color: #fff; }
   .hero { padding-top: 72px; padding-bottom: 92px; }
   .offer, .course-grid, .service-grid { grid-template-columns: 1fr; }
   .offer { padding-bottom: 56px; }
-  .offer article + article { margin-top: 0; }
+  .offer a + a { margin-top: 0; }
   .notify { padding: 26px 22px 22px; }
   .notify .row { flex-direction: column; }
   .about { grid-template-columns: 1fr; gap: 26px; justify-items: start; }
