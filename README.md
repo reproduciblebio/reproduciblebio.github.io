@@ -27,7 +27,7 @@ ABOUT, FOOTER). Brand colours are defined once at the top of `style.css`.
 ## Course notification form
 
 The form in UPCOMING COURSES sends each answer to the Google Form
-"Course notifications" of the brand Google account, and the answers are stored
+`20261213_Cursos_BshGenPip` of the brand Google account, and the answers are stored
 in the spreadsheet linked to that form. The visitor stays on the page. The
 `name` of each field (`entry.584885195` for the email address and
 `entry.263040358` for the courses) is the internal name of the corresponding
