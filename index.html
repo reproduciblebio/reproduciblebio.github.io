@@ -11,7 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://reproduciblebio.com/">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -99,20 +99,21 @@
     </article>
   </div>
 
-  <!-- Until a mailing-list service is connected, this form opens an email
-       addressed to info@reproduciblebio.com with the selected courses. -->
-  <form class="notify" id="notify-form" action="" method="post">
+  <!-- Answers are stored in the Google Form "Course notifications".
+       The "name" of each field is the internal name of that form's question. -->
+  <form class="notify" id="notify-form" method="post"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSdtrjZs9RMXDoYxitcmsZryOUUTmvhzmJgAlEvZ6HV45IQ89g/formResponse">
     <h3>Notify me when they open</h3>
     <div class="checks">
-      <label><input type="checkbox" name="course" value="Command line (Bash)" checked> Command line (Bash)</label>
-      <label><input type="checkbox" name="course" value="Genomics"> Genomics</label>
-      <label><input type="checkbox" name="course" value="Reproducible pipelines"> Reproducible pipelines</label>
+      <label><input type="checkbox" name="entry.263040358" value="Command line (Bash)" checked> Command line (Bash)</label>
+      <label><input type="checkbox" name="entry.263040358" value="Genomics"> Genomics</label>
+      <label><input type="checkbox" name="entry.263040358" value="Reproducible pipelines"> Reproducible pipelines</label>
     </div>
     <div class="row">
-      <input type="email" name="email" placeholder="Email address" required aria-label="Email address">
+      <input type="email" name="entry.584885195" placeholder="Email address" required aria-label="Email address">
       <button class="button" type="submit">Notify me</button>
     </div>
-    <p class="small">Only used to announce the courses. No spam.</p>
+    <p class="small" id="notify-note">Only used to announce the courses. No spam.</p>
   </form>
 </section>
 
@@ -170,18 +171,27 @@
 </footer>
 
 <script>
-// Course notification form. With no mailing-list address in the form's
-// "action", the selected courses are sent by email instead.
+// Course notification form: the answer is sent to the Google Form in the
+// background and the visitor stays on this page.
 document.getElementById("notify-form").addEventListener("submit", function (event) {
-  if (this.getAttribute("action")) { return; }
   event.preventDefault();
-  var courses = Array.prototype.map.call(
-    this.querySelectorAll("input[name=course]:checked"),
-    function (box) { return box.value; });
-  var body = "Please notify me when these courses open: " + courses.join(", ") +
-             "\n\nEmail: " + this.email.value;
-  window.location.href = "mailto:info@reproduciblebio.com?subject=" +
-    encodeURIComponent("Course notification") + "&body=" + encodeURIComponent(body);
+  var form = this;
+  var note = document.getElementById("notify-note");
+  var button = form.querySelector("button");
+  button.disabled = true;
+  button.textContent = "Sending";
+  fetch(form.action, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(form)) })
+    .then(function () {
+      form.querySelector(".checks").hidden = true;
+      form.querySelector(".row").hidden = true;
+      form.querySelector("h3").textContent = "Thank you";
+      note.textContent = "The email address was saved. A message will be sent when enrolment opens.";
+    })
+    .catch(function () {
+      button.disabled = false;
+      button.textContent = "Notify me";
+      note.textContent = "The address could not be saved. Please write to info@reproduciblebio.com.";
+    });
 });
 </script>
 

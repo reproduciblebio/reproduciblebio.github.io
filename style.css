@@ -99,6 +99,8 @@ section > * { max-width: var(--page); margin-left: auto; margin-right: auto; }
 .notify .button { background: var(--steel); color: var(--darker); }
 .notify .button:hover { background: #fff; }
 .small { margin-top: 12px; font-size: 13.5px; color: var(--steel); }
+.notify [hidden] { display: none; }
+.notify button:disabled { opacity: 0.6; cursor: default; }
 
 /* ---------------------------- Consultancy ---------------------------- */
 .consultancy { text-align: center; }
