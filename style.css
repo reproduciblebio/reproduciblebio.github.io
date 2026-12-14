@@ -83,6 +83,18 @@ section > * { max-width: var(--page); margin-left: auto; margin-right: auto; }
   .fan .card:last-child { grid-column: 1 / -1; }
 }
 
+/* ----------------------------- Notebooks ----------------------------- */
+.notebooks { text-align: center; padding-top: 24px; }
+.notebook-list { margin-top: 36px; display: grid; grid-template-columns: minmax(0, 720px); justify-content: center; gap: 20px; text-align: left; }
+.notebook-list article { background: #fff; border: 1px solid var(--line); border-left: 8px solid var(--c); border-radius: 16px; padding: 24px 28px 26px; box-shadow: 0 10px 30px rgba(27, 42, 71, 0.06); }
+.notebook-list .tag { display: inline-block; padding: 3px 11px; border-radius: 999px; background: var(--c); color: #fff; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.notebook-list h3 { margin-top: 12px; }
+.notebook-list p { margin-top: 8px; color: var(--muted); font-size: 16px; }
+.notebook-links { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.notebook-links .button { padding: 10px 20px; font-size: 15px; }
+.text-link { color: var(--navy); font-weight: 600; font-size: 15px; text-decoration: none; }
+.text-link:hover { text-decoration: underline; }
+
 /* ------------------------------ Courses ------------------------------ */
 .courses { background: var(--light); }
 .course-grid { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; text-align: left; }
@@ -141,7 +153,7 @@ footer a:hover { color: #fff; }
 /* ------------------------------ Phones ------------------------------ */
 @media (max-width: 800px) {
   section { padding: 60px 20px; }
-  .topbar nav { gap: 14px; }
+  .topbar nav { gap: 6px 14px; flex-wrap: wrap; justify-content: center; }
   .topbar nav a { font-size: 13.5px; }
   .topbar .wordmark { display: none; }
   .topbar { justify-content: center; }

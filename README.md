@@ -21,7 +21,7 @@ Open `index.html` in a web browser. No server or installation is required.
 ## Editing
 
 Text is edited directly in `index.html`. Each section starts with a comment
-banner (TOP BAR, HERO, THREE OFFERINGS, SERIES, UPCOMING COURSES, CONSULTANCY,
+banner (TOP BAR, HERO, THREE OFFERINGS, SERIES, NOTEBOOKS, UPCOMING COURSES, CONSULTANCY,
 ABOUT, FOOTER). Brand colours are defined once at the top of `style.css`.
 
 ## Course notification form
