@@ -1,6 +1,6 @@
 # Reproducible Bio website
 
-Static one-page site for `reproduciblebio.com`.
+Static site for `reproduciblebio.com`.
 
 Author: Alejandra Rougon
 Date: 2026-12-12
@@ -9,20 +9,31 @@ Date: 2026-12-12
 
 | File | Purpose |
 |---|---|
-| `index.html` | All text and structure of the page |
+| `index.html` | Main page |
+| `notebooks.html` | Complete list of notebooks, grouped by series |
+| `products.html` | Products page |
 | `style.css` | Colours, fonts and layout |
 | `fonts/` | Fraunces, Inter and Space Grotesk (SIL Open Font License) |
-| `images/` | Portrait and browser icon |
+| `images/` | Portraits and browser icon |
 
 ## Preview
 
-Open `index.html` in a web browser. No server or installation is required.
+Open `index.html` in a web browser; the other pages are reached from the top menu. No server or installation is required.
 
 ## Editing
 
-Text is edited directly in `index.html`. Each section starts with a comment
+Text is edited directly in the `.html` files. Each section starts with a comment
 banner (TOP BAR, HERO, THREE OFFERINGS, SERIES, NOTEBOOKS, UPCOMING COURSES, CONSULTANCY,
-ABOUT, FOOTER). Brand colours are defined once at the top of `style.css`.
+ABOUT, ACADEMIC COLLABORATORS, FOOTER). Brand colours are defined once at the top of `style.css`. The
+stylesheet link in every page carries a version (`style.css?v=9`) that is raised
+in all pages whenever `style.css` changes.
+
+## Notebooks
+
+`notebooks.html` lists every notebook in one block per series. `index.html`
+shows only the three most recent. A new notebook is added as an `<article>` in
+the block of its series in `notebooks.html` and at the top of the NOTEBOOKS
+section of `index.html`, where the oldest of the three is removed.
 
 ## Course notification form
 
