@@ -102,7 +102,7 @@
 <!-- ========================= UPCOMING COURSES ========================= -->
 <section class="courses" id="courses">
   <h2>Upcoming courses</h2>
-  <p class="section-lead">Three courses are in preparation. Leave an email address to be notified when enrolment opens.</p>
+  <p class="section-lead">Three courses are in preparation, in English and Spanish. Leave an email address to be notified when enrolment opens.</p>
 
   <div class="course-grid">
     <article style="--c:#B8432F">
@@ -122,6 +122,8 @@
     </article>
   </div>
 
+  <p class="all-link"><a class="text-link" href="https://www.youtube.com/@reproduciblebio">Course videos on YouTube →</a></p>
+
   <!-- Answers are stored in the Google Form `20261213_Cursos_BshGenPip`.
        The "name" of each field is the internal name of that form's question. -->
   <form class="notify" id="notify-form" method="post"
@@ -131,6 +133,11 @@
       <label><input type="checkbox" name="entry.263040358" value="Command line (Bash)" checked> Command line (Bash)</label>
       <label><input type="checkbox" name="entry.263040358" value="Genomics"> Genomics</label>
       <label><input type="checkbox" name="entry.263040358" value="Reproducible pipelines"> Reproducible pipelines</label>
+    </div>
+    <div class="checks" id="notify-language">
+      <strong>Language</strong>
+      <label><input type="checkbox" name="entry.1919698765" value="English" checked> English</label>
+      <label><input type="checkbox" name="entry.1919698765" value="Español"> Español</label>
     </div>
     <div class="row">
       <input type="email" name="entry.584885195" placeholder="Email address" required aria-label="Email address">
@@ -235,11 +242,15 @@ document.getElementById("notify-form").addEventListener("submit", function (even
   var form = this;
   var note = document.getElementById("notify-note");
   var button = form.querySelector("button");
+  if (!form.querySelector("#notify-language input:checked")) {
+    note.textContent = "Please choose at least one language.";
+    return;
+  }
   button.disabled = true;
   button.textContent = "Sending";
   fetch(form.action, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(form)) })
     .then(function () {
-      form.querySelector(".checks").hidden = true;
+      form.querySelectorAll(".checks").forEach(function (row) { row.hidden = true; });
       form.querySelector(".row").hidden = true;
       form.querySelector("h3").textContent = "Thank you";
       note.textContent = "The email address was saved. A message will be sent when enrolment opens.";

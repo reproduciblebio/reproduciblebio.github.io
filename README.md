@@ -40,8 +40,8 @@ section of `index.html`, where the oldest of the three is removed.
 The form in UPCOMING COURSES sends each answer to the Google Form
 `20261213_Cursos_BshGenPip` of the brand Google account, and the answers are stored
 in the spreadsheet linked to that form. The visitor stays on the page. The
-`name` of each field (`entry.584885195` for the email address and
-`entry.263040358` for the courses) is the internal name of the corresponding
+`name` of each field (`entry.584885195` for the email address,
+`entry.263040358` for the courses and `entry.1919698765` for the language) is the internal name of the corresponding
 question, and the `value` of each checkbox must match the text of the option
 in the Google Form exactly.
 
